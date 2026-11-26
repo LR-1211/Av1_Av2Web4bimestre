@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum Perfil {
+  ADMIN
+  USER
+}
+
+model User {
+  id         Int          @id @default(autoincrement())
+  nome       String
+  email      String       @unique
+  senhaHash  String
+  perfil     Perfil       @default(USER)
+  criadoEm   DateTime     @default(now())
+  inscricoes Enrollment[]
+  oficinas   Workshop[]
+}
+
+model Workshop {
+  id         Int          @id @default(autoincrement())
+  titulo     String
+  descricao  String?      @db.Text
+  data       DateTime
+  local      String
+  capacidade Int
+  criadorId  Int
+  criador    User         @relation(fields: [criadorId], references: [id])
+  criadoEm   DateTime     @default(now())
+  inscricoes Enrollment[]
+}
+
+model Enrollment {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  workshopId Int
+  criadoEm   DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workshop   Workshop @relation(fields: [workshopId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, workshopId])
+}

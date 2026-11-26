@@ -1,0 +1,81 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+:root {
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+  color: #242629;
+  background: #f2f2f0;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  @apply min-h-screen bg-stone-100 text-slate-800 antialiased;
+  margin: 0;
+  background-image: radial-gradient(#d7d7d5 0.7px, transparent 0.7px);
+  background-size: 18px 18px;
+}
+
+button,
+a,
+input,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+.display-font {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.auth-shell {
+  background:
+    linear-gradient(135deg, rgba(20, 22, 24, 0.97), rgba(44, 46, 49, 0.95)),
+    repeating-linear-gradient(135deg, transparent 0 12px, rgba(255, 255, 255, 0.04) 12px 13px);
+}
+
+.auth-grid {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-color: #25272a;
+  background-size: 34px 34px;
+}
+
+.workshop-hero .auth-grid {
+  background-color: transparent;
+}
+
+.workshop-hero {
+  background:
+    radial-gradient(circle at 82% 50%, rgba(220, 38, 38, 0.2), transparent 25%),
+    linear-gradient(115deg, #202225 0%, #303236 65%, #242629 100%);
+}
+
+.workshop-card {
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.workshop-card:hover {
+  transform: translateY(-4px);
+  border-color: #fca5a5;
+  box-shadow: 0 18px 35px -22px rgba(31, 31, 31, 0.42);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

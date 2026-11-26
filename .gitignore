@@ -1,0 +1,13 @@
+# Dependencies and generated output
+**/node_modules/
+**/dist/
+**/generated/
+
+# Local configuration and secrets
+**/.env
+**/.env.*
+!**/.env.example
+
+# Logs and local tooling
+*.log
+.DS_Store
